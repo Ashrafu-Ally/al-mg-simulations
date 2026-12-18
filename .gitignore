@@ -1,0 +1,42 @@
+# Local Python environment (cluster-specific; recreate with setup instructions)
+/dftpy_env/
+/.venv/
+/venv/
+
+# Private resume (contains personal contact information; do not publish)
+/AshrafuAlly_resume.pdf
+
+# Python and editor-generated files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.save
+.DS_Store
+Thumbs.db
+
+# HPC job output and simulation runtime logs; retained locally
+**/*.out
+**/*.err
+/NPT/logs/
+
+# Restart checkpoints and runtime progress state
+**/*_checkpoint.pkl
+**/*_progress.txt
+**/stage_progress.txt
+**/progress_continuous.txt
+**/restart.traj
+**/restart.npz
+**/restart.json
+**/*.traj
+**/*.extxyz
+**/*.xyz
+**/*.lammpstrj
+**/*.npz
+**/thermo.log
+**/md.log
+**/npt_log.dat
+**/final_metallic_glass.data
+
+# Potential files: confirm redistribution license before publishing
+**/*.recpot
+**/*.eam.alloy

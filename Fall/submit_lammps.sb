@@ -1,0 +1,25 @@
+#!/bin/bash
+#SBATCH --job-name=almg_glass
+#SBATCH --output=almg_glass_%j.out
+#SBATCH --error=almg_glass_%j.err
+#SBATCH --partition=compute
+#SBATCH --nodes=4                     # 4 physical nodes
+#SBATCH --ntasks-per-node=128         # Full core occupancy (128 MPI ranks per node)
+#SBATCH --cpus-per-task=1             # Pure MPI orchestration for spatial decomposition
+#SBATCH --mem=240G                    # Allocate near-maximum memory per node
+#SBATCH --time=24:00:00               # Request 24 hours ceiling
+
+# Clean environment and fetch module framework
+module purge
+module load cpu/0.17.3-gcc-10.2.0
+module load openmpi/4.1.1
+module load lammps/20210929           # Standard stable MPI-compiled LAMMPS on Expanse
+
+# Diagnostic check
+echo "Job started on $(date)"
+echo "Running on nodes: $SLURM_JOB_NODESLIST"
+
+# Execute LAMMPS via srun wrapper across 512 total MPI cores
+srun -n 512 lmp_expanse -in in.almg_glass
+
+echo "Job finished on $(date)"

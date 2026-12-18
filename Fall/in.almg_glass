@@ -1,0 +1,70 @@
+# LAMMPS input script for Al-Mg metallic glass simulation
+# Parallel MD run optimized for SDSC Expanse
+
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ----------------- ATOMIC STRUCTURE & SYSTEM DEFINITION -----------------
+# System size: ~150,000 atoms (Targeting good scaling on 4 Expanse compute nodes)
+# Composition: Al_80 Mg_20 (Typical glass-former ratio)
+# Initial structure: FCC lattice with random substitutions to avoid crystallization artifacts
+
+lattice         fcc 4.05
+region          box block 0 35 0 35 0 35
+create_box      2 box
+create_atoms    1 box
+
+# Randomly replace 20% of Type 1 (Al) with Type 2 (Mg) to form Al80Mg20 alloy
+set             region box type/fraction 2 0.20 123456
+
+mass            1 26.981538   # Al mass
+mass            2 24.305      # Mg mass
+
+# ----------------- INTERATOMIC POTENTIAL (EAM) -----------------
+pair_style      eam/alloy
+pair_coeff      * * AlMg.eam.alloy Al Mg
+
+# ----------------- SIMULATION PARAMETERS & EQUILIBRATION -----------------
+variable        dt equal 0.002        # 2 fs timestep
+timestep        ${dt}
+
+velocity        all create 300 872893 mom yes rot yes dist gaussian
+
+# Neighbor listing tuning for performance
+neighbor        2.0 bin
+neigh_modify    delay 0 every 1 check yes
+
+# Thermo output config
+thermo          1000
+thermo_style    custom step temp pe ke etotal press vol density
+
+# ----------------- STAGE 1: MELTING (Equilibration at 1500 K) -----------------
+# Melt the system well above the melting point of Al (~933 K) and Mg (~923 K)
+fix             1 all npt temp 300.0 1500.0 $(50.0*v_dt) iso 0.0 0.0 $(500.0*v_dt)
+run             100000                # Heating over 200 ps
+unfix           1
+
+fix             1 all npt temp 1500.0 1500.0 $(50.0*v_dt) iso 0.0 0.0 $(500.0*v_dt)
+run             250000                # Hold at liquid phase for 500 ps to eliminate history
+unfix           1
+
+# ----------------- STAGE 2: QUENCHING (Cooling to 300 K) -----------------
+# Quench rate: 10^12 K/s (Typical for computational metallic glass fabrication)
+# From 1500 K down to 300 K over 1200 K difference -> 1.2 ns = 600,000 steps
+fix             1 all npt temp 1500.0 300.0 $(50.0*v_dt) iso 0.0 0.0 $(500.0*v_dt)
+run             600000
+unfix           1
+
+# ----------------- STAGE 3: GLASS EQUILIBRATION (Hold at 300 K) -----------------
+# Relax the freshly quenched metallic glass structure
+fix             1 all npt temp 300.0 300.0 $(50.0*v_dt) iso 0.0 0.0 $(500.0*v_dt)
+
+# Output final configurations for structural analysis (CN, Voronoi, PRDF)
+dump            mydump all custom 50000 dump.alloy_glass.lammpstrj id type x y z
+
+run             250000                # Final relaxation for 500 ps
+unfix           1
+
+write_data      final_metallic_glass.data
