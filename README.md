@@ -1,8 +1,12 @@
 <h1 align="center"><strong>Al–Mg Metallic-Glass Simulation Research</strong></h1>
 
-**Computational materials science · Molecular dynamics · HPC workflows · Structural analysis**
+<p align="center"><strong>Computational materials science · Molecular dynamics · HPC workflows · Structural analysis</strong></p>
 
-A research-code portfolio exploring how alloy composition and thermal history shape aluminum–magnesium (Al–Mg) structures. The repository brings together simulation inputs, Python workflows, Slurm job templates, and radial-distribution-function (RDF) analysis developed across several stages of exploration.
+A research-code portfolio exploring how alloy composition and thermal history shape aluminum–magnesium (Al–Mg) structures. It brings together simulation inputs, Python workflows, Slurm job templates, and radial-distribution-function (RDF) analysis developed across several stages of exploration.
+
+**Research context:** Undergraduate computational materials-science research at Alfred University, advised by Dr. Zachary Knepp; methodology and structural findings were presented at the Materials Science & Technology (MS&T) 2026 Conference.
+
+**Core stack:** Python · NumPy · SciPy · ASE · DFTpy · LAMMPS · Slurm · MPI · `unittest`
 
 > **Research status:** This is an evolving code portfolio, not a single fully validated production campaign. A script documents a method; it does not by itself prove a run completed or formed a metallic glass. See the [validation notes](docs/validation-status.md) for what the retained run records support.
 
@@ -10,7 +14,7 @@ A research-code portfolio exploring how alloy composition and thermal history sh
 
 - Building composition-controlled periodic atomic systems and melt–hold–quench schedules.
 - Connecting ASE and DFTpy calculations with checkpoint/restart and wall-time handling.
-- Preparing serial and MPI Slurm workflows for HPC systems.
+- Preparing serial and MPI Slurm workflows for HPC systems, including SDSC Expanse-oriented templates.
 - Computing total and species-partial RDFs and using structural descriptors as **heuristic** glass/crystal diagnostics.
 - Comparing exploratory approaches across alloy compositions and simulation protocols.
 
