@@ -1,4 +1,4 @@
-# Al–Mg Metallic-Glass Simulation Research
+<h1 align="center"><strong>Al–Mg Metallic-Glass Simulation Research</strong></h1>
 
 **Computational materials science · Molecular dynamics · HPC workflows · Structural analysis**
 
@@ -6,7 +6,7 @@ A research-code portfolio exploring how alloy composition and thermal history sh
 
 > **Research status:** This is an evolving code portfolio, not a single fully validated production campaign. A script documents a method; it does not by itself prove a run completed or formed a metallic glass. See the [validation notes](docs/validation-status.md) for what the retained run records support.
 
-## What the codebase demonstrates
+## **What the codebase demonstrates**
 
 - Building composition-controlled periodic atomic systems and melt–hold–quench schedules.
 - Connecting ASE and DFTpy calculations with checkpoint/restart and wall-time handling.
@@ -14,7 +14,7 @@ A research-code portfolio exploring how alloy composition and thermal history sh
 - Computing total and species-partial RDFs and using structural descriptors as **heuristic** glass/crystal diagnostics.
 - Comparing exploratory approaches across alloy compositions and simulation protocols.
 
-## Featured workflows
+## **Featured workflows**
 
 | Workflow | What’s included | Important status note |
 |---|---|---|
@@ -25,7 +25,7 @@ A research-code portfolio exploring how alloy composition and thermal history sh
 
 For a guided tour, see the [experiment map](docs/experiment-map.md). For setup and provenance requirements, see [reproducibility](docs/reproducibility.md).
 
-## Composition and protocol conventions
+## **Composition and protocol conventions**
 
 Composition labels are not interchangeable across workflows. Always check the parameter and actual atom counts in the script.
 
@@ -37,7 +37,7 @@ Composition labels are not interchangeable across workflows. Always check the pa
 
 The `NPT_Glass/` directory names are rounded labels; the integer atom counts in each script are authoritative. Some older folders use other conventions. Do not infer atomic percent from a folder name alone.
 
-## Repository map
+## **Repository map**
 
 ```text
 .
@@ -54,9 +54,9 @@ The `NPT_Glass/` directory names are rounded labels; the integer atom counts in 
 
 The experiment folders retain their original grouping and relative file relationships. The documentation provides a curated reading order without silently relocating legacy scripts or their run files.
 
-## Getting started
+## **Getting started**
 
-### Run the helper tests
+### **Run the helper tests**
 
 The tests require NumPy and SciPy:
 
@@ -64,7 +64,7 @@ The tests require NumPy and SciPy:
 python3 -m unittest discover -s tests -v
 ```
 
-### Try the DFTpy smoke workflow
+### **Try the DFTpy smoke workflow**
 
 The local `dftpy_env/` is cluster-specific and ignored. `NPT/setup_env.sh` documents an Expanse module/Conda setup; it is not a general-purpose installer. The smoke workflow also requires a compatible ASE/DFTpy/MPI environment and authorized Al/Mg pseudopotential files placed in a local `NPT/pp/` directory.
 
@@ -78,7 +78,7 @@ python NPT/md_dftpy_glass.py \
 
 This test exercises DFTpy calculations; it is not dependency-free. The Slurm templates target Expanse-style modules. Adapt the modules, MPI launcher, partition, memory, and time limit to your system. If your cluster requires an account directive, add it to a private site-specific copy rather than publishing an allocation ID.
 
-## Data, privacy, and licensing
+## **Data, privacy, and licensing**
 
 - Large scheduler logs, checkpoints, trajectories, generated structures, the local environment, and potential files are kept out of Git by [`.gitignore`](.gitignore). Curate small, reviewed plots or result tables when they are ready to share.
 - The resume PDF in the working directory is ignored because it contains personal contact information; it is not part of this public repository.
